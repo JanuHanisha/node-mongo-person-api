@@ -1,0 +1,42 @@
+<%- include('../partials/head', { title }) %>
+
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">People</h2>
+    <a class="btn" href="/person/new">+ Add Person</a>
+  </div>
+
+  <% if (people.length === 0) { %>
+    <p>No people found. <a href="/person/new">Add the first one</a>.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="num">Age</th>
+            <th>Gender</th>
+            <th>Mobile</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% people.forEach(p => { %>
+            <tr>
+              <td><%= p.name %></td>
+              <td class="num"><%= p.age %></td>
+              <td><%= p.gender %></td>
+              <td><%= p.mobileNumber %></td>
+              <td class="actions">
+                <a class="btn btn-secondary" href="/person/<%= p._id %>/edit">Edit</a>
+                <a class="btn btn-danger" href="/person/<%= p._id %>/delete">Delete</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/foot') %>

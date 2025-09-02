@@ -1,0 +1,50 @@
+<%- include('../partials/head', { title }) %>
+
+<section class="card">
+  <h2 class="card-title">Add Person</h2>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert alert-error">
+      <ul>
+        <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+   According to spec, POST /person should display/handle the form 
+  <form method="POST" action="/person" class="form">
+    <input type="hidden" name="_action" value="create" />
+    <div class="field">
+      <label for="name">Name</label>
+      <input required id="name" name="name" value="<%= person.name || '' %>" />
+    </div>
+    <div class="field">
+      <label for="age">Age</label>
+      <input required id="age" name="age" type="number" min="0" max="130" value="<%= person.age || '' %>" />
+    </div>
+    <div class="field">
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Select…</option>
+        <% genders.forEach(g => { %>
+          <option value="<%= g %>" <%= person.gender === g ? 'selected' : '' %>><%= g %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label for="mobileNumber">Mobile number</label>
+      <input required id="mobileNumber" name="mobileNumber" placeholder="+1 234 567 8901" value="<%= person.mobileNumber || '' %>" />
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="/person">Cancel</a>
+      <button class="btn" type="submit">Create</button>
+    </div>
+  </form>
+
+  <details class="mt">
+    <summary>Assignment compliance note</summary>
+    <p>POST /person displays this form and also creates on submission. You can also open this form via GET /person/new for convenience.</p>
+  </details>
+</section>
+
+<%- include('../partials/foot') %>

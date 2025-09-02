@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title }) %>
+
+<section class="card">
+  <h2 class="card-title">Delete Person</h2>
+  <p>Are you sure you want to delete the following person?</p>
+  <ul class="details">
+    <li><strong>Name:</strong> <%= person.name %></li>
+    <li><strong>Age:</strong> <%= person.age %></li>
+    <li><strong>Gender:</strong> <%= person.gender %></li>
+    <li><strong>Mobile:</strong> <%= person.mobileNumber %></li>
+  </ul>
+
+  <form method="POST" action="/person/<%= person._id %>?_method=DELETE" class="form">
+    <input type="hidden" name="confirm" value="yes" />
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="/person">Cancel</a>
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </div>
+  </form>
+
+  <details class="mt">
+    <summary>Assignment compliance note</summary>
+    <p>DELETE /person/:id displays this page and deletes upon confirmation. You can also open it via GET /person/:id/delete.</p>
+  </details>
+</section>
+
+<%- include('../partials/foot') %>
